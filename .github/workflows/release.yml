@@ -165,6 +165,7 @@ jobs:
     permissions:
       contents: write
       attestations: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -216,11 +217,9 @@ jobs:
 
       - name: Publish extension
         shell: bash
-        env:
-          VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
         run: |
           version="${{ needs.prepare-release.outputs.version }}"
-          npm --prefix ./vscode exec -- vsce publish --pat "${VSCE_TOKEN}" --packagePath "dist/client/tablegen-lsp-${version}.vsix"
+          npm --prefix ./vscode exec -- vsce publish --oidc --packagePath "dist/client/tablegen-lsp-${version}.vsix"
 
       - name: Publish release
         shell: bash
