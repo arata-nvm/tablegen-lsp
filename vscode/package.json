@@ -8,7 +8,7 @@
   },
   "version": "0.9.0",
   "engines": {
-    "vscode": "^1.82.0"
+    "vscode": "^1.101.0"
   },
   "categories": [
     "Programming Languages"
@@ -91,7 +91,7 @@
   "scripts": {
     "vscode:prepublish": "npm run build-base -- --minify",
     "package": "vsce package",
-    "build-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node20",
+    "build-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node22",
     "build": "npm run build-base -- --sourcemap",
     "watch": "npm run build-base -- --sourcemap --watch",
     "check": "biome check ./src",
@@ -102,8 +102,8 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@types/mocha": "10.0.10",
-    "@types/node": "18.19.130",
-    "@types/vscode": "1.146.0",
+    "@types/node": "22.20.7",
+    "@types/vscode": "1.101.0",
     "@vscode/test-electron": "3.1.0",
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2",

@@ -5,6 +5,18 @@
     "security:minimumReleaseAgeCrate",
     ":automergeMinor"
   ],
+  "packageRules": [
+    {
+      "description": "@types/vscode must not exceed engines.vscode (^1.101.0), or vsce package fails. Bump together with engines.vscode.",
+      "matchPackageNames": ["@types/vscode"],
+      "allowedVersions": "<1.102.0"
+    },
+    {
+      "description": "@types/node must match the Node.js bundled with the minimum supported VS Code (1.101 = Node 22). Bump together with engines.vscode and the esbuild target.",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<23.0.0"
+    }
+  ],
   "vulnerabilityAlerts": {
     "labels": ["type:security"]
   },
